@@ -1,11 +1,11 @@
-// GKD 国内广告规则订阅 V3：开屏极速查询 + SDK/普通查询兜底、小黑记账、红果 V3。
-// 保持订阅 ID 和原有规则组 key；更新 GitHub 同一路径时 version=3。
+// GKD 国内广告规则订阅 V4：仅优化红果上滑执行速度；开屏规则和小黑记账保持 V3。
+// 保持订阅 ID 和原有规则组 key；更新 GitHub 同一路径时 version=4。
 // 新增选择器参考 GKD 查询优化文档、公开 SDK 标识及用户发现精彩快照。
 // 不全局强制轮询，不盲目点击纯倒计时、关闭图标或未知坐标。
 {
   "id": 2026122301,
   "name": "GKD 国内广告规则订阅",
-  "version": 3,
+  "version": 4,
   "author": "个人维护",
   "globalGroups": [
     {
@@ -207,7 +207,7 @@
           matchRoot: true,
           fastQuery: true,
           actionCd: 2200,
-          actionDelay: 350,
+          actionDelay: 200,
           // 不限制匹配时间和总次数：同一播放页会连续出现多次广告。
           rules: [
             {
@@ -224,7 +224,7 @@
               swipeArg: {
                 start: { x: 'screenWidth*0.5', y: 'screenHeight*0.72' },
                 end: { x: 'screenWidth*0.5', y: 'screenHeight*0.28' },
-                duration: 320,
+                duration: 280,
               },
             },
           ],
@@ -242,7 +242,7 @@
           matchRoot: true,
           fastQuery: true,
           actionCd: 3000,
-          actionDelay: 500,
+          actionDelay: 300,
           rules: [
             {
               key: 0,
@@ -260,7 +260,7 @@
               swipeArg: {
                 start: { x: 'screenWidth*0.5', y: 'screenHeight*0.7' },
                 end: { x: 'screenWidth*0.5', y: 'screenHeight*0.28' },
-                duration: 320,
+                duration: 280,
               },
             },
             {
@@ -280,7 +280,7 @@
               swipeArg: {
                 start: { x: 'screenWidth*0.5', y: 'screenHeight*0.7' },
                 end: { x: 'screenWidth*0.5', y: 'screenHeight*0.28' },
-                duration: 320,
+                duration: 280,
               },
             },
           ],
