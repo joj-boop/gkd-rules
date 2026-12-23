@@ -1,0 +1,278 @@
+// GKD 国内广告规则订阅 V2：通用开屏广告、小黑记账双布局、红果 V3。
+// 上传到可公网读取的 HTTPS 地址；订阅 ID 保持不变，每次发布更新递增 version。
+// 红果规则保留已真机测试的 V3；小黑记账右上角分支依据所提供快照。
+{
+  "id": 2026122301,
+  "name": "GKD 国内广告规则订阅",
+  "version": 2,
+  "author": "个人维护",
+  "globalGroups": [
+    {
+      "key": 10002,
+      "name": "开屏广告-国内通用",
+      "desc": "开屏短时匹配；优先明确广告SDK控件ID，其次简繁中英文、倒计时和无障碍描述；一次点击。保留已知排除应用，避免重叠规则。 小黑记账使用专属规则；红果首页及追剧页不使用通用点击规则。",
+      "enable": true,
+      "fastQuery": true,
+      "matchAnyApp": true,
+      "matchLauncher": false,
+      "matchSystemApp": false,
+      "matchTime": 8000,
+      "actionMaximum": 1,
+      "resetMatch": "app",
+      "order": -10,
+      "disableIfAppGroupMatch": "开屏广告",
+      "rules": [
+        {
+          "key": 0,
+          "anyMatches": [
+            "[id$=\":id/tt_splash_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[id$=\":id/ksad_splash_skip_view\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[id$=\":id/tme_ad_skip_button\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[id$=\":id/splash_skip\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[id$=\":id/splash_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[id$=\":id/splash_skip_button\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[id$=\":id/splash_ad_skip\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[id$=\":id/splash_ad_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[vid=\"tt_splash_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[vid=\"ksad_splash_skip_view\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[vid=\"tme_ad_skip_button\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[vid=\"splash_skip\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[vid=\"splash_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[vid=\"splash_skip_button\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[vid=\"splash_ad_skip\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[vid=\"splash_ad_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
+            "[text~=\"^(跳[ ]*[过過]([ ]*(广告|廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|[Ss][Kk][Ii][Pp]([ ]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ ]*[(（]?[ ]*[0-9]{1,2}[ ]*([sS]|秒)?[ ]*[)）]?)?$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"]",
+            "[text~=\"^[(（]?[ ]*[0-9]{1,2}[ ]*([sS]|秒)?[ ]*[)）]?[ ]*([后後][ ]*)?(跳[ ]*[过過]|[Ss][Kk][Ii][Pp])$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"]",
+            "[desc~=\"^(跳[ ]*[过過]([ ]*(广告|廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|[Ss][Kk][Ii][Pp]([ ]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ ]*[(（]?[ ]*[0-9]{1,2}[ ]*([sS]|秒)?[ ]*[)）]?)?$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"]",
+            "[desc~=\"^[(（]?[ ]*[0-9]{1,2}[ ]*([sS]|秒)?[ ]*[)）]?[ ]*([后後][ ]*)?(跳[ ]*[过過]|[Ss][Kk][Ii][Pp])$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"]"
+          ],
+          "action": "click"
+        }
+      ],
+      "apps": [
+        {
+          "id": "app.eleven.com.fastfiletransfer",
+          "enable": false
+        },
+        {
+          "id": "app.mihon",
+          "enable": false
+        },
+        {
+          "id": "app.rikka.savecopy",
+          "enable": false
+        },
+        {
+          "id": "bin.mt.plus",
+          "enable": false
+        },
+        {
+          "id": "cn.gov.pbc.dcep",
+          "enable": false
+        },
+        {
+          "id": "com.absinthe.libchecker",
+          "enable": false
+        },
+        {
+          "id": "com.accessibilitymanager",
+          "enable": false
+        },
+        {
+          "id": "com.aistra.hail",
+          "enable": false
+        },
+        {
+          "id": "com.alibaba.aliyun",
+          "enable": false
+        },
+        {
+          "id": "com.alicloud.databox",
+          "enable": false
+        },
+        {
+          "id": "com.assistant.ongoingclear",
+          "enable": false
+        },
+        {
+          "id": "com.azure.authenticator",
+          "enable": false
+        },
+        {
+          "id": "com.deepl.mobiletranslator",
+          "enable": false
+        },
+        {
+          "id": "com.deepseek.chat",
+          "enable": false
+        },
+        {
+          "id": "com.dv.adm",
+          "enable": false
+        },
+        {
+          "id": "com.eg.android.AlipayGphone",
+          "enable": false
+        },
+        {
+          "id": "com.example.c001apk",
+          "enable": false
+        },
+        {
+          "id": "com.follow.clash",
+          "enable": false
+        },
+        {
+          "id": "com.funny.translation",
+          "enable": false
+        },
+        {
+          "id": "com.getsurfboard",
+          "enable": false
+        },
+        {
+          "id": "li.songe.gkd",
+          "enable": false
+        },
+        {
+          "id": "com.xhs.xiaohei",
+          "enable": false
+        },
+        {
+          "id": "com.phoenix.read",
+          "enable": true,
+          "excludeActivityIds": [
+            "com.dragon.read.pages.main.MainFragmentActivity",
+            "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity"
+          ]
+        }
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "id": "com.xhs.xiaohei",
+      "name": "小黑记账",
+      "groups": [
+        {
+          "key": 10001,
+          "name": "开屏广告-跳过按钮",
+          "enable": true,
+          "matchRoot": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "key": 0,
+              "activityIds": [
+                "org.example.kotlin.android.ro.ios.ui.SplashActivity"
+              ],
+              "action": "click",
+              "anyMatches": [
+                "[vid=\"splash_container\"] > FrameLayout > View[clickable=true][index=2][width=105][height=105][left=42][top=1887][visibleToUser=true]",
+                "[vid=\"splash_container\"] >n TextView[text~=\"^([0-9]{1,2}[ ]*[|｜][ ]*)?跳过([ ]*[|｜][ ]*[0-9]{1,2})?$\"][clickable=true][visibleToUser=true][width>0][height>0]"
+              ]
+            }
+          ],
+          "desc": "专属开屏广告：包含已测左下角无文本按钮，以及右上角“数字 | 跳过”文本按钮；同一启动周期最多点击一次。左下角分支沿用 1080×2400 快照尺寸。"
+        }
+      ]
+    },
+    {
+      id: 'com.phoenix.read',
+      name: '红果免费短剧',
+      groups: [
+        {
+          key: 7400,
+          name: '全屏广告-短剧播放页自动上滑',
+          desc: '仅在底部明确显示可上滑时执行；读秒时等待，不点击广告。',
+          enable: true,
+          activityIds: [
+            'com.dragon.read.component.shortvideo.impl.ShortSeriesActivity',
+          ],
+          matchRoot: true,
+          fastQuery: true,
+          actionCd: 2200,
+          actionDelay: 350,
+          // 不限制匹配时间和总次数：同一播放页会连续出现多次广告。
+          rules: [
+            {
+              key: 0,
+              name: '倒计时结束或无需等待-上滑继续看剧',
+              matches: [
+                'FrameLayout[vid="container"] > FrameLayout[vid="dqs"][visibleToUser=true][width>0][height>0]',
+                'TextView[vid="aqr"][text="上滑继续观看短剧"][visibleToUser=true][width>0][height>0]',
+              ],
+              excludeMatches: [
+                'TextView[text*="秒后"][text*="上滑观看短剧"][visibleToUser=true][height>0]',
+              ],
+              action: 'swipe',
+              swipeArg: {
+                start: { x: 'screenWidth*0.5', y: 'screenHeight*0.72' },
+                end: { x: 'screenWidth*0.5', y: 'screenHeight*0.28' },
+                duration: 320,
+              },
+            },
+          ],
+        },
+        {
+          key: 7401,
+          name: '局部广告-首页推荐流广告上滑',
+          desc: '识别推荐流推广广告及游戏试玩卡；可见正常短剧内容时不滑动。静态快照回归，真机待测。',
+          enable: true,
+          activityIds: [
+            'com.dragon.read.pages.main.MainFragmentActivity',
+          ],
+          // 混淆后的资源 ID 可能随红果版本变化。
+          versionNames: ['7.4.7.32'],
+          matchRoot: true,
+          fastQuery: true,
+          actionCd: 3000,
+          actionDelay: 500,
+          rules: [
+            {
+              key: 0,
+              name: '推荐流推广广告（不限制下载文案）',
+              matches: [
+                'TextView[vid="cw"][text="推荐"][visibleToUser=true]',
+                'FrameLayout[vid="container"] > FrameLayout[vid="dqs"][visibleToUser=true][width>0][height>0] >n ViewGroup[desc^="@"][visibleToUser=true][width>0][height>0]',
+              ],
+              // 预加载的不可见短剧入口不参与排除，避免漏跳广告。
+              excludeMatches: [
+                'TextView[vid="hef"][visibleToUser=true][width>0][height>0]',
+                'TextView[vid="h6u"][visibleToUser=true][width>0][height>0]',
+              ],
+              action: 'swipe',
+              swipeArg: {
+                start: { x: 'screenWidth*0.5', y: 'screenHeight*0.7' },
+                end: { x: 'screenWidth*0.5', y: 'screenHeight*0.28' },
+                duration: 320,
+              },
+            },
+            {
+              key: 1,
+              name: '推荐流游戏试玩及游戏推广卡',
+              // gcp、ayh 与渲染层必须同时可见；预加载的游戏卡不能触发。
+              actionCdKey: 0,
+              matches: [
+                'TextView[vid="cw"][text="推荐"][visibleToUser=true]',
+                'FrameLayout[vid="gcp"][visibleToUser=true][width>0][height>0] >n FrameLayout[vid="ayh"][visibleToUser=true][width>0][height>0] >n TextureView[visibleToUser=true][width>0][height>0]',
+              ],
+              excludeMatches: [
+                'TextView[vid="hef"][visibleToUser=true][width>0][height>0]',
+                'TextView[vid="h6u"][visibleToUser=true][width>0][height>0]',
+              ],
+              action: 'swipe',
+              swipeArg: {
+                start: { x: 'screenWidth*0.5', y: 'screenHeight*0.7' },
+                end: { x: 'screenWidth*0.5', y: 'screenHeight*0.28' },
+                duration: 320,
+              },
+            },
+          ],
+        },
+      ],
+    }
+  ]
+}
