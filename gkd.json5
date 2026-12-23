@@ -1,16 +1,17 @@
-// GKD 国内广告规则订阅 V2：通用开屏广告、小黑记账双布局、红果 V3。
-// 上传到可公网读取的 HTTPS 地址；订阅 ID 保持不变，每次发布更新递增 version。
-// 红果规则保留已真机测试的 V3；小黑记账右上角分支依据所提供快照。
+// GKD 国内广告规则订阅 V3：开屏极速查询 + SDK/普通查询兜底、小黑记账、红果 V3。
+// 保持订阅 ID 和原有规则组 key；更新 GitHub 同一路径时 version=3。
+// 新增选择器参考 GKD 查询优化文档、公开 SDK 标识及用户发现精彩快照。
+// 不全局强制轮询，不盲目点击纯倒计时、关闭图标或未知坐标。
 {
   "id": 2026122301,
   "name": "GKD 国内广告规则订阅",
-  "version": 2,
+  "version": 3,
   "author": "个人维护",
   "globalGroups": [
     {
       "key": 10002,
       "name": "开屏广告-国内通用",
-      "desc": "开屏短时匹配；优先明确广告SDK控件ID，其次简繁中英文、倒计时和无障碍描述；一次点击。保留已知排除应用，避免重叠规则。 小黑记账使用专属规则；红果首页及追剧页不使用通用点击规则。",
+      "desc": "V3：常见中文跳过按钮快速查询；不支持快速查询的节点、明确开屏 SDK 标识、倒计时及中英文描述合并为普通查询兜底。发现精彩的已知完整 ID 纳入通用规则。一次启动共用一次点击额度。保留 V2 排除名单与红果界面排除。",
       "enable": true,
       "fastQuery": true,
       "matchAnyApp": true,
@@ -24,27 +25,21 @@
       "rules": [
         {
           "key": 0,
-          "anyMatches": [
-            "[id$=\":id/tt_splash_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[id$=\":id/ksad_splash_skip_view\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[id$=\":id/tme_ad_skip_button\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[id$=\":id/splash_skip\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[id$=\":id/splash_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[id$=\":id/splash_skip_button\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[id$=\":id/splash_ad_skip\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[id$=\":id/splash_ad_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[vid=\"tt_splash_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[vid=\"ksad_splash_skip_view\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[vid=\"tme_ad_skip_button\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[vid=\"splash_skip\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[vid=\"splash_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[vid=\"splash_skip_button\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[vid=\"splash_ad_skip\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[vid=\"splash_ad_skip_btn\"][visibleToUser=true][width>0][width<=500][height>0][height<=300]",
-            "[text~=\"^(跳[ ]*[过過]([ ]*(广告|廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|[Ss][Kk][Ii][Pp]([ ]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ ]*[(（]?[ ]*[0-9]{1,2}[ ]*([sS]|秒)?[ ]*[)）]?)?$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"]",
-            "[text~=\"^[(（]?[ ]*[0-9]{1,2}[ ]*([sS]|秒)?[ ]*[)）]?[ ]*([后後][ ]*)?(跳[ ]*[过過]|[Ss][Kk][Ii][Pp])$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"]",
-            "[desc~=\"^(跳[ ]*[过過]([ ]*(广告|廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|[Ss][Kk][Ii][Pp]([ ]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ ]*[(（]?[ ]*[0-9]{1,2}[ ]*([sS]|秒)?[ ]*[)）]?)?$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"]",
-            "[desc~=\"^[(（]?[ ]*[0-9]{1,2}[ ]*([sS]|秒)?[ ]*[)）]?[ ]*([后後][ ]*)?(跳[ ]*[过過]|[Ss][Kk][Ii][Pp])$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"]"
+          "name": "常见文字-快速查询",
+          "order": -20,
+          "fastQuery": true,
+          "matches": [
+            "[text*=\"跳过\"][text~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+          ],
+          "action": "click"
+        },
+        {
+          "key": 1,
+          "name": "控件标识及文字描述-普通查询兜底",
+          "order": -10,
+          "fastQuery": false,
+          "matches": [
+            "[vid~=\"^(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || id~=\"^.+:id/(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || (clickable=true && (vid~=\"^((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\" || id~=\"^.+:id/((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\")) || (id=\"com.cs_credit_bank:id/start_skip\" && clickable=true) || text~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\" || desc~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
           ],
           "action": "click"
         }
@@ -145,8 +140,26 @@
             "com.dragon.read.pages.main.MainFragmentActivity",
             "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity"
           ]
+        },
+        {
+          "id": "com.cs_credit_bank",
+          "enable": true,
+          "activityIds": [
+            "com.mapass.example.activity.MainActivity_"
+          ]
+        },
+        {
+          "id": "com.HuaXiaBank.HuaCard",
+          "enable": true,
+          "activityIds": [
+            "com.hxb.creditcard.ui.SplashActivity"
+          ]
         }
-      ]
+      ],
+      "matchRoot": true,
+      "priorityTime": 8000,
+      "actionCdKey": 0,
+      "actionMaximumKey": 0
     }
   ],
   "apps": [
