@@ -1,16 +1,19 @@
-// GKD 国内广告规则订阅 V6（完整增强版）：新增囧次元父控件、快手圆形跳过热区、B站推荐流广告菜单。
-// 小米系统广告及此前所有规则保留；囧次元、SDK 新分支共用原全局规则的一次点击额度。
-// B站第二步参考 ganlinte/GKD-subscription 的首页推荐广告规则，用户真机菜单待验证。
+// GKD 国内广告规则订阅 V7：基于 V6 完整增强版，新增中国电信、中国移动开屏适配。
+// V6 通用开屏、小米系统广告、红果、小黑、囧次元、快手 SDK、B站规则全部保留；订阅 ID 与既有 key 不变。
+// 中国电信 btSkip 参考：https://github.com/ganlinte/GKD-subscription/blob/main/src/apps/com.ct.client.ts
+// 中国移动文字和结构定位参考：https://github.com/AIsouler/GKD_subscription/blob/main/src/apps/com.greenpoint.android.mc10086.activity.ts
+// 中国移动坐标分支仅在启动页和指定全屏容器结构匹配时执行，不无条件点击；真机待验证。
+// 新增分支共用通用全局组的单次动作额度；其余 V6 配置未变。
 {
   "id": 2026122301,
   "name": "GKD 国内广告规则订阅",
-  "version": 6,
+  "version": 7,
   "author": "个人维护",
   "globalGroups": [
     {
       "key": 10002,
       "name": "开屏广告-国内通用",
-      "desc": "V3：常见中文跳过按钮快速查询；不支持快速查询的节点、明确开屏 SDK 标识、倒计时及中英文描述合并为普通查询兜底。发现精彩的已知完整 ID 纳入通用规则。一次启动共用一次点击额度。保留 V2 排除名单与红果界面排除。",
+      "desc": "V3：常见中文跳过按钮快速查询；不支持快速查询的节点、明确开屏 SDK 标识、倒计时及中英文描述合并为普通查询兜底。发现精彩的已知完整 ID 纳入通用规则。一次启动共用一次点击额度。保留 V2 排除名单与红果界面排除。 V7 新增中国电信 btSkip 精准查询、中国移动跳过文字与 ll_top_right 结构定位；仅启动页触发，同组共享点击额度。",
       "enable": true,
       "fastQuery": true,
       "matchAnyApp": true,
@@ -75,6 +78,88 @@
             "@ViewGroup[desc=\"splash-circle-skip_hotAreaView\"][clickable=true][visibleToUser=true][width>0][height>0] <<n [vid=\"ksad_splash_root_container\"][visibleToUser=true][width>0][height>0]"
           ],
           "action": "click"
+        },
+        {
+          "key": 4,
+          "name": "中国电信-精准跳过控件",
+          "order": -50,
+          "fastQuery": true,
+          "matchAnyApp": false,
+          "matchSystemApp": false,
+          "matchTime": 10000,
+          "priorityTime": 10000,
+          "apps": [
+            {
+              "id": "com.ct.client",
+              "enable": true,
+              "activityIds": [
+                "com.ct.client.activity.SplashActivity"
+              ]
+            }
+          ],
+          "matches": [
+            "[id=\"com.ct.client:id/btSkip\"][visibleToUser=true][width>0][height>0]"
+          ],
+          "action": "click",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/17584648"
+          ]
+        },
+        {
+          "key": 5,
+          "name": "中国移动-跳过文字中心点击",
+          "order": -45,
+          "fastQuery": true,
+          "matchAnyApp": false,
+          "matchSystemApp": false,
+          "matchTime": 10000,
+          "priorityTime": 10000,
+          "apps": [
+            {
+              "id": "com.greenpoint.android.mc10086.activity",
+              "enable": true,
+              "activityIds": [
+                "com.mc10086.cmcc.base.StartPageActivity"
+              ]
+            }
+          ],
+          "matches": [
+            "[text*=\"跳过\"][text.length<10][width>0][width<500][height>0][height<300][visibleToUser=true][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+          ],
+          "action": "clickCenter",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/16335136"
+          ]
+        },
+        {
+          "key": 6,
+          "name": "中国移动-开屏结构定位跳过（测试）",
+          "order": -5,
+          "fastQuery": true,
+          "matchAnyApp": false,
+          "matchSystemApp": false,
+          "matchTime": 10000,
+          "priorityTime": 10000,
+          "apps": [
+            {
+              "id": "com.greenpoint.android.mc10086.activity",
+              "enable": true,
+              "activityIds": [
+                "com.mc10086.cmcc.base.StartPageActivity"
+              ]
+            }
+          ],
+          "matches": [
+            "@FrameLayout[childCount=2][visibleToUser=true][left=0][top=0][width>0][height>width] > [vid=\"ll_top_right\"][childCount=0]"
+          ],
+          "action": "clickCenter",
+          "position": {
+            "left": "width * 0.8731",
+            "top": "width * 0.1352"
+          },
+          "snapshotUrls": [
+            "https://i.gkd.li/i/20903074"
+          ]
         }
       ],
       "apps": [
