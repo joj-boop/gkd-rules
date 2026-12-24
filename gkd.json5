@@ -1,22 +1,21 @@
-// GKD 国内广告规则订阅 V9：通用规则去重，独有规则以三组独立全局规则限定作用域。
-// V8 的国内通用 + 囧次元、中国电信、中国移动开屏规则由 16 条减为 7 条；选择器与动作保留。
-// 三个独立专属组仅在组级 apps 中指定目标包名，matchAnyApp=false，禁止在子规则上设置应用白名单开关。
-// scopeKeys=[10002]、actionMaximumKey=0、actionCdKey=0：共用国内通用组 key=0 的执行次数及冷却；resetMatch=app。
-// 注意 GKD 1.13.2 的 scopeKeys 在全局与应用规则之间分别解析，故专属组迁移至全局组但严格限定默认应用范围。
-// 订阅 ID、原全局组 key、原独有组 key、未迁移规则均保留；恢复三个应用的通用开屏兜底。
-// 中国移动结构定位仍需真机验证；未新增盲点坐标或持续轮询。
+// GKD 国内广告规则订阅 V10 测试版：按用户方案，通用识别保留在全局规则，独有识别放回实际应用规则。
+// 中国移动、中国电信、囧次元应用专属组 ignoreGlobalGroupMatch=true；不开启全局应用排除，不复制通用规则。
+// GKD 1.13.2 全局与应用规则不能通过 scopeKeys 跨类型共享次数，故去除跨类型引用。
+// 三个专属组通用规则优先（专属 order=-5/0），命中后等待 300ms 再查询确认；组内最多执行一次。
+// 此策略只能降低同时点击概率，不能保证跨类型绝对互斥；双命中须真机验证。未新增无条件坐标点击。
+// 保留订阅 ID、既有组 key 和规则 key，以及原选择器、动作、限制页面和版本。小黑、红果、B站、小米系统广告不变。
 // 中国电信 btSkip 参考：https://github.com/ganlinte/GKD-subscription/blob/main/src/apps/com.ct.client.ts
 // 中国移动文字和结构定位参考：https://github.com/AIsouler/GKD_subscription/blob/main/src/apps/com.greenpoint.android.mc10086.activity.ts
 {
   "id": 2026122301,
   "name": "GKD 国内广告规则订阅",
-  "version": 9,
+  "version": 10,
   "author": "个人维护",
   "globalGroups": [
     {
       "key": 10002,
       "name": "开屏广告-国内通用",
-      "desc": "V9：常见文字快速查询、普通查询兜底及快手 SDK 圆形跳过热区各保留一份。中国移动、中国电信、囧次元恢复通用规则匹配；三个独立全局专属组与本组共享单次动作次数及冷却。原应用排除名单及原活动限制保留。",
+      "desc": "V10 测试版：通用开屏规则仅保留一份；中国移动、中国电信、囧次元独有识别迁回应用规则，并设置 ignoreGlobalGroupMatch=true，默认不影响全局通用组。三个专属组采用通用优先、延迟复查、各组单次动作限制，跨全局和应用规则不共享次数。其他应用排除名单及活动限制保留。",
       "enable": true,
       "fastQuery": true,
       "matchAnyApp": true,
@@ -205,164 +204,6 @@
             "[id=\"com.miui.systemAdSolution:id/view_ad_view_container\"][visibleToUser=true] >n TextView[id=\"com.miui.systemAdSolution:id/view_skip_button\"][text*=\"跳过\"][clickable=true][visibleToUser=true][width>0][height>0]"
           ],
           "action": "click"
-        }
-      ]
-    },
-    {
-      "key": 10005,
-      "name": "开屏广告-囧次元专属",
-      "desc": "仅匹配本组 apps 列表中的目标应用，并保留专属识别分支。通过 scopeKeys 引用国内通用组 key=10002，与其 key=0 共享点击次数和冷却。",
-      "enable": true,
-      "fastQuery": true,
-      "matchTime": 8000,
-      "actionMaximum": 1,
-      "resetMatch": "app",
-      "order": -10,
-      "matchRoot": true,
-      "priorityTime": 8000,
-      "actionCdKey": 0,
-      "actionMaximumKey": 0,
-      "rules": [
-        {
-          "key": 2,
-          "name": "囧次元-精准点击跳过父容器",
-          "order": -40,
-          "fastQuery": false,
-          "matches": [
-            "View[id=null][visibleToUser=true][width>0][height>0] > View[id=null][childCount=1][visibleToUser=true][width>0][height>0][right=parent.right][top=parent.top][width<parent.width.div(4)][height<parent.height.div(5)] > @View[id=null][clickable=true][childCount=1][visibleToUser=true][width>0][height>0] > TextView[text=\"跳过\"][visibleToUser=true][width>0][height>0]"
-          ],
-          "action": "click"
-        }
-      ],
-      "matchAnyApp": false,
-      "matchSystemApp": false,
-      "matchLauncher": false,
-      "scopeKeys": [
-        10002
-      ],
-      "apps": [
-        {
-          "id": "com.dskiow.cjsq.p1",
-          "enable": true,
-          "activityIds": [
-            "com.yy.myuko.app.MainActivityTinker"
-          ],
-          "versionNames": [
-            "1.0.20"
-          ]
-        }
-      ]
-    },
-    {
-      "key": 10006,
-      "name": "开屏广告-中国电信专属",
-      "desc": "仅匹配本组 apps 列表中的目标应用，并保留专属识别分支。通过 scopeKeys 引用国内通用组 key=10002，与其 key=0 共享点击次数和冷却。",
-      "enable": true,
-      "fastQuery": true,
-      "matchTime": 8000,
-      "actionMaximum": 1,
-      "resetMatch": "app",
-      "order": -10,
-      "matchRoot": true,
-      "priorityTime": 8000,
-      "actionCdKey": 0,
-      "actionMaximumKey": 0,
-      "rules": [
-        {
-          "key": 4,
-          "name": "中国电信-精准跳过控件",
-          "order": -50,
-          "fastQuery": true,
-          "matchTime": 10000,
-          "priorityTime": 10000,
-          "matches": [
-            "[id=\"com.ct.client:id/btSkip\"][visibleToUser=true][width>0][height>0]"
-          ],
-          "action": "click",
-          "snapshotUrls": [
-            "https://i.gkd.li/i/17584648"
-          ]
-        }
-      ],
-      "matchAnyApp": false,
-      "matchSystemApp": false,
-      "matchLauncher": false,
-      "scopeKeys": [
-        10002
-      ],
-      "apps": [
-        {
-          "id": "com.ct.client",
-          "enable": true,
-          "activityIds": [
-            "com.ct.client.activity.SplashActivity"
-          ]
-        }
-      ]
-    },
-    {
-      "key": 10007,
-      "name": "开屏广告-中国移动专属",
-      "desc": "仅匹配本组 apps 列表中的目标应用，并保留专属识别分支。通过 scopeKeys 引用国内通用组 key=10002，与其 key=0 共享点击次数和冷却。结构定位仍为待实机验证分支，必须匹配容器结构才点击。",
-      "enable": true,
-      "fastQuery": true,
-      "matchTime": 8000,
-      "actionMaximum": 1,
-      "resetMatch": "app",
-      "order": -10,
-      "matchRoot": true,
-      "priorityTime": 8000,
-      "actionCdKey": 0,
-      "actionMaximumKey": 0,
-      "rules": [
-        {
-          "key": 5,
-          "name": "中国移动-跳过文字中心点击",
-          "order": -45,
-          "fastQuery": true,
-          "matchTime": 10000,
-          "priorityTime": 10000,
-          "matches": [
-            "[text*=\"跳过\"][text.length<10][width>0][width<500][height>0][height<300][visibleToUser=true][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
-          ],
-          "action": "clickCenter",
-          "snapshotUrls": [
-            "https://i.gkd.li/i/16335136"
-          ]
-        },
-        {
-          "key": 6,
-          "name": "中国移动-开屏结构定位跳过（测试）",
-          "order": -5,
-          "fastQuery": true,
-          "matchTime": 10000,
-          "priorityTime": 10000,
-          "matches": [
-            "@FrameLayout[childCount=2][visibleToUser=true][left=0][top=0][width>0][height>width] > [vid=\"ll_top_right\"][childCount=0]"
-          ],
-          "action": "clickCenter",
-          "position": {
-            "left": "width * 0.8731",
-            "top": "width * 0.1352"
-          },
-          "snapshotUrls": [
-            "https://i.gkd.li/i/20903074"
-          ]
-        }
-      ],
-      "matchAnyApp": false,
-      "matchSystemApp": false,
-      "matchLauncher": false,
-      "scopeKeys": [
-        10002
-      ],
-      "apps": [
-        {
-          "id": "com.greenpoint.android.mc10086.activity",
-          "enable": true,
-          "activityIds": [
-            "com.mc10086.cmcc.base.StartPageActivity"
-          ]
         }
       ]
     }
@@ -585,6 +426,148 @@
               "action": "click"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "com.dskiow.cjsq.p1",
+      "name": "囧次元",
+      "groups": [
+        {
+          "key": 10005,
+          "name": "开屏广告-囧次元专属",
+          "desc": "V10 测试：专属识别与国内通用开屏并存；通用优先，专属识别命中后等待 300ms 再确认节点，仍匹配才执行。每次进入应用最多执行本组一次；因类型不同，不与全局组共享动作次数。",
+          "enable": true,
+          "fastQuery": true,
+          "matchTime": 8000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "order": -5,
+          "matchRoot": true,
+          "priorityTime": 8000,
+          "rules": [
+            {
+              "key": 2,
+              "name": "囧次元-精准点击跳过父容器",
+              "order": -5,
+              "fastQuery": false,
+              "matches": [
+                "View[id=null][visibleToUser=true][width>0][height>0] > View[id=null][childCount=1][visibleToUser=true][width>0][height>0][right=parent.right][top=parent.top][width<parent.width.div(4)][height<parent.height.div(5)] > @View[id=null][clickable=true][childCount=1][visibleToUser=true][width>0][height>0] > TextView[text=\"跳过\"][visibleToUser=true][width>0][height>0]"
+              ],
+              "action": "click"
+            }
+          ],
+          "ignoreGlobalGroupMatch": true,
+          "activityIds": [
+            "com.yy.myuko.app.MainActivityTinker"
+          ],
+          "versionNames": [
+            "1.0.20"
+          ],
+          "actionDelay": 300
+        }
+      ]
+    },
+    {
+      "id": "com.ct.client",
+      "name": "中国电信",
+      "groups": [
+        {
+          "key": 10006,
+          "name": "开屏广告-中国电信专属",
+          "desc": "V10 测试：专属识别与国内通用开屏并存；通用优先，专属识别命中后等待 300ms 再确认节点，仍匹配才执行。每次进入应用最多执行本组一次；因类型不同，不与全局组共享动作次数。",
+          "enable": true,
+          "fastQuery": true,
+          "matchTime": 8000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "order": -5,
+          "matchRoot": true,
+          "priorityTime": 8000,
+          "rules": [
+            {
+              "key": 4,
+              "name": "中国电信-精准跳过控件",
+              "order": -5,
+              "fastQuery": true,
+              "matchTime": 10000,
+              "priorityTime": 8000,
+              "matches": [
+                "[id=\"com.ct.client:id/btSkip\"][visibleToUser=true][width>0][height>0]"
+              ],
+              "action": "click",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/17584648"
+              ]
+            }
+          ],
+          "ignoreGlobalGroupMatch": true,
+          "activityIds": [
+            "com.ct.client.activity.SplashActivity"
+          ],
+          "actionDelay": 300
+        }
+      ]
+    },
+    {
+      "id": "com.greenpoint.android.mc10086.activity",
+      "name": "中国移动",
+      "groups": [
+        {
+          "key": 10007,
+          "name": "开屏广告-中国移动专属",
+          "desc": "V10 测试：专属识别与国内通用开屏并存；通用优先，专属识别命中后等待 300ms 再确认节点，仍匹配才执行。每次进入应用最多执行本组一次；因类型不同，不与全局组共享动作次数。结构定位仍要求原有容器特征，待真机验证。",
+          "enable": true,
+          "fastQuery": true,
+          "matchTime": 8000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "order": -5,
+          "matchRoot": true,
+          "priorityTime": 8000,
+          "rules": [
+            {
+              "key": 5,
+              "name": "中国移动-跳过文字中心点击",
+              "order": -5,
+              "fastQuery": true,
+              "matchTime": 10000,
+              "priorityTime": 8000,
+              "matches": [
+                "[text*=\"跳过\"][text.length<10][width>0][width<500][height>0][height<300][visibleToUser=true][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+              ],
+              "action": "clickCenter",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/16335136"
+              ]
+            },
+            {
+              "key": 6,
+              "name": "中国移动-开屏结构定位跳过（测试）",
+              "order": 0,
+              "fastQuery": true,
+              "matchTime": 10000,
+              "priorityTime": 8000,
+              "matches": [
+                "@FrameLayout[childCount=2][visibleToUser=true][left=0][top=0][width>0][height>width] > [vid=\"ll_top_right\"][childCount=0]"
+              ],
+              "action": "clickCenter",
+              "position": {
+                "left": "width * 0.8731",
+                "top": "width * 0.1352"
+              },
+              "snapshotUrls": [
+                "https://i.gkd.li/i/20903074"
+              ]
+            }
+          ],
+          "ignoreGlobalGroupMatch": true,
+          "activityIds": [
+            "com.mc10086.cmcc.base.StartPageActivity"
+          ],
+          "actionDelay": 300,
+          "actionMaximumKey": 5,
+          "actionCdKey": 5
         }
       ]
     }
