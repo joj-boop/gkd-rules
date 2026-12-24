@@ -1,19 +1,21 @@
-// GKD 国内广告规则订阅 V7：基于 V6 完整增强版，新增中国电信、中国移动开屏适配。
-// V6 通用开屏、小米系统广告、红果、小黑、囧次元、快手 SDK、B站规则全部保留；订阅 ID 与既有 key 不变。
+// GKD 国内广告规则订阅 V8：兼容 GKD 1.13.2 的全局规则作用域修复。
+// 修复 V7 中国移动文字分支跨应用触发；中国电信、囧次元及中国移动的专属分支迁移为应用规则。
+// 参考 GKD v1.13.2 GlobalGroupAppScopeTest.kt：全局子规则 matchAnyApp 等字段不控制应用范围。
+// 三个迁移应用保留原通用文字、普通查询及快手 SDK 分支，每组共享原单次动作额度；全局组默认排除三个迁移应用。
+// 保留订阅 ID、旧全局组 key、未迁移规则 key、小黑记账、红果、小米系统广告及 B 站原规则。
+// 中国移动结构定位仍为待实机验证分支；未新增无条件坐标点击或持续轮询。
 // 中国电信 btSkip 参考：https://github.com/ganlinte/GKD-subscription/blob/main/src/apps/com.ct.client.ts
 // 中国移动文字和结构定位参考：https://github.com/AIsouler/GKD_subscription/blob/main/src/apps/com.greenpoint.android.mc10086.activity.ts
-// 中国移动坐标分支仅在启动页和指定全屏容器结构匹配时执行，不无条件点击；真机待验证。
-// 新增分支共用通用全局组的单次动作额度；其余 V6 配置未变。
 {
   "id": 2026122301,
   "name": "GKD 国内广告规则订阅",
-  "version": 7,
+  "version": 8,
   "author": "个人维护",
   "globalGroups": [
     {
       "key": 10002,
       "name": "开屏广告-国内通用",
-      "desc": "V3：常见中文跳过按钮快速查询；不支持快速查询的节点、明确开屏 SDK 标识、倒计时及中英文描述合并为普通查询兜底。发现精彩的已知完整 ID 纳入通用规则。一次启动共用一次点击额度。保留 V2 排除名单与红果界面排除。 V7 新增中国电信 btSkip 精准查询、中国移动跳过文字与 ll_top_right 结构定位；仅启动页触发，同组共享点击额度。",
+      "desc": "V8：恢复常见中文跳过文字快速查询、普通查询兜底及快手 SDK 圆形跳过热区。适配 GKD 1.13.2 全局作用域语义；囧次元、中国电信、中国移动迁移至专属应用规则组并保留通用兜底。原排除名单和已有活动限制保留。",
       "enable": true,
       "fastQuery": true,
       "matchAnyApp": true,
@@ -46,30 +48,6 @@
           "action": "click"
         },
         {
-          "key": 2,
-          "name": "囧次元-精准点击跳过父容器",
-          "order": -40,
-          "fastQuery": false,
-          "matchAnyApp": false,
-          "matchSystemApp": false,
-          "apps": [
-            {
-              "id": "com.dskiow.cjsq.p1",
-              "enable": true,
-              "activityIds": [
-                "com.yy.myuko.app.MainActivityTinker"
-              ],
-              "versionNames": [
-                "1.0.20"
-              ]
-            }
-          ],
-          "matches": [
-            "View[id=null][visibleToUser=true][width>0][height>0] > View[id=null][childCount=1][visibleToUser=true][width>0][height>0][right=parent.right][top=parent.top][width<parent.width.div(4)][height<parent.height.div(5)] > @View[id=null][clickable=true][childCount=1][visibleToUser=true][width>0][height>0] > TextView[text=\"跳过\"][visibleToUser=true][width>0][height>0]"
-          ],
-          "action": "click"
-        },
-        {
           "key": 3,
           "name": "快手开屏-圆形跳过热区",
           "order": -30,
@@ -78,88 +56,6 @@
             "@ViewGroup[desc=\"splash-circle-skip_hotAreaView\"][clickable=true][visibleToUser=true][width>0][height>0] <<n [vid=\"ksad_splash_root_container\"][visibleToUser=true][width>0][height>0]"
           ],
           "action": "click"
-        },
-        {
-          "key": 4,
-          "name": "中国电信-精准跳过控件",
-          "order": -50,
-          "fastQuery": true,
-          "matchAnyApp": false,
-          "matchSystemApp": false,
-          "matchTime": 10000,
-          "priorityTime": 10000,
-          "apps": [
-            {
-              "id": "com.ct.client",
-              "enable": true,
-              "activityIds": [
-                "com.ct.client.activity.SplashActivity"
-              ]
-            }
-          ],
-          "matches": [
-            "[id=\"com.ct.client:id/btSkip\"][visibleToUser=true][width>0][height>0]"
-          ],
-          "action": "click",
-          "snapshotUrls": [
-            "https://i.gkd.li/i/17584648"
-          ]
-        },
-        {
-          "key": 5,
-          "name": "中国移动-跳过文字中心点击",
-          "order": -45,
-          "fastQuery": true,
-          "matchAnyApp": false,
-          "matchSystemApp": false,
-          "matchTime": 10000,
-          "priorityTime": 10000,
-          "apps": [
-            {
-              "id": "com.greenpoint.android.mc10086.activity",
-              "enable": true,
-              "activityIds": [
-                "com.mc10086.cmcc.base.StartPageActivity"
-              ]
-            }
-          ],
-          "matches": [
-            "[text*=\"跳过\"][text.length<10][width>0][width<500][height>0][height<300][visibleToUser=true][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
-          ],
-          "action": "clickCenter",
-          "snapshotUrls": [
-            "https://i.gkd.li/i/16335136"
-          ]
-        },
-        {
-          "key": 6,
-          "name": "中国移动-开屏结构定位跳过（测试）",
-          "order": -5,
-          "fastQuery": true,
-          "matchAnyApp": false,
-          "matchSystemApp": false,
-          "matchTime": 10000,
-          "priorityTime": 10000,
-          "apps": [
-            {
-              "id": "com.greenpoint.android.mc10086.activity",
-              "enable": true,
-              "activityIds": [
-                "com.mc10086.cmcc.base.StartPageActivity"
-              ]
-            }
-          ],
-          "matches": [
-            "@FrameLayout[childCount=2][visibleToUser=true][left=0][top=0][width>0][height>width] > [vid=\"ll_top_right\"][childCount=0]"
-          ],
-          "action": "clickCenter",
-          "position": {
-            "left": "width * 0.8731",
-            "top": "width * 0.1352"
-          },
-          "snapshotUrls": [
-            "https://i.gkd.li/i/20903074"
-          ]
         }
       ],
       "apps": [
@@ -272,6 +168,18 @@
           "activityIds": [
             "com.hxb.creditcard.ui.SplashActivity"
           ]
+        },
+        {
+          "id": "com.dskiow.cjsq.p1",
+          "enable": false
+        },
+        {
+          "id": "com.ct.client",
+          "enable": false
+        },
+        {
+          "id": "com.greenpoint.android.mc10086.activity",
+          "enable": false
         }
       ],
       "matchRoot": true,
@@ -528,6 +436,239 @@
                 "@RelativeLayout[clickable=true][visibleToUser=true][width>0][height>0] > TextView[text$=\"不感兴趣\"][text.length<20][visibleToUser=true][width>0][height>0]"
               ],
               "action": "click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.dskiow.cjsq.p1",
+      "name": "囧次元",
+      "groups": [
+        {
+          "key": 10005,
+          "name": "开屏广告-囧次元专属",
+          "desc": "专属规则仅在此应用生效；保留启动页精准匹配及原通用文字/SDK/描述兜底。组内共用一次执行额度。",
+          "enable": true,
+          "fastQuery": true,
+          "matchTime": 8000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "order": -10,
+          "matchRoot": true,
+          "priorityTime": 8000,
+          "actionCdKey": 0,
+          "actionMaximumKey": 0,
+          "rules": [
+            {
+              "key": 2,
+              "name": "囧次元-精准点击跳过父容器",
+              "order": -40,
+              "fastQuery": false,
+              "matches": [
+                "View[id=null][visibleToUser=true][width>0][height>0] > View[id=null][childCount=1][visibleToUser=true][width>0][height>0][right=parent.right][top=parent.top][width<parent.width.div(4)][height<parent.height.div(5)] > @View[id=null][clickable=true][childCount=1][visibleToUser=true][width>0][height>0] > TextView[text=\"跳过\"][visibleToUser=true][width>0][height>0]"
+              ],
+              "action": "click",
+              "activityIds": [
+                "com.yy.myuko.app.MainActivityTinker"
+              ],
+              "versionNames": [
+                "1.0.20"
+              ]
+            },
+            {
+              "key": 3,
+              "name": "快手开屏-圆形跳过热区",
+              "order": -30,
+              "fastQuery": true,
+              "matches": [
+                "@ViewGroup[desc=\"splash-circle-skip_hotAreaView\"][clickable=true][visibleToUser=true][width>0][height>0] <<n [vid=\"ksad_splash_root_container\"][visibleToUser=true][width>0][height>0]"
+              ],
+              "action": "click"
+            },
+            {
+              "key": 0,
+              "name": "常见文字-快速查询",
+              "order": -20,
+              "fastQuery": true,
+              "matches": [
+                "[text*=\"跳过\"][text~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+              ],
+              "action": "click"
+            },
+            {
+              "key": 1,
+              "name": "控件标识及文字描述-普通查询兜底",
+              "order": -10,
+              "fastQuery": false,
+              "matches": [
+                "[vid~=\"^(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || id~=\"^.+:id/(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || (clickable=true && (vid~=\"^((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\" || id~=\"^.+:id/((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\")) || (id=\"com.cs_credit_bank:id/start_skip\" && clickable=true) || text~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\" || desc~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+              ],
+              "action": "click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.ct.client",
+      "name": "中国电信",
+      "groups": [
+        {
+          "key": 10006,
+          "name": "开屏广告-中国电信专属",
+          "desc": "专属规则仅在此应用生效；保留启动页精准匹配及原通用文字/SDK/描述兜底。组内共用一次执行额度。",
+          "enable": true,
+          "fastQuery": true,
+          "matchTime": 8000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "order": -10,
+          "matchRoot": true,
+          "priorityTime": 8000,
+          "actionCdKey": 0,
+          "actionMaximumKey": 0,
+          "rules": [
+            {
+              "key": 4,
+              "name": "中国电信-精准跳过控件",
+              "order": -50,
+              "fastQuery": true,
+              "matchTime": 10000,
+              "priorityTime": 10000,
+              "matches": [
+                "[id=\"com.ct.client:id/btSkip\"][visibleToUser=true][width>0][height>0]"
+              ],
+              "action": "click",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/17584648"
+              ],
+              "activityIds": [
+                "com.ct.client.activity.SplashActivity"
+              ]
+            },
+            {
+              "key": 3,
+              "name": "快手开屏-圆形跳过热区",
+              "order": -30,
+              "fastQuery": true,
+              "matches": [
+                "@ViewGroup[desc=\"splash-circle-skip_hotAreaView\"][clickable=true][visibleToUser=true][width>0][height>0] <<n [vid=\"ksad_splash_root_container\"][visibleToUser=true][width>0][height>0]"
+              ],
+              "action": "click"
+            },
+            {
+              "key": 0,
+              "name": "常见文字-快速查询",
+              "order": -20,
+              "fastQuery": true,
+              "matches": [
+                "[text*=\"跳过\"][text~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+              ],
+              "action": "click"
+            },
+            {
+              "key": 1,
+              "name": "控件标识及文字描述-普通查询兜底",
+              "order": -10,
+              "fastQuery": false,
+              "matches": [
+                "[vid~=\"^(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || id~=\"^.+:id/(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || (clickable=true && (vid~=\"^((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\" || id~=\"^.+:id/((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\")) || (id=\"com.cs_credit_bank:id/start_skip\" && clickable=true) || text~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\" || desc~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+              ],
+              "action": "click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.greenpoint.android.mc10086.activity",
+      "name": "中国移动",
+      "groups": [
+        {
+          "key": 10007,
+          "name": "开屏广告-中国移动专属",
+          "desc": "专属规则仅在此应用生效；保留启动页精准匹配及原通用文字/SDK/描述兜底。组内共用一次执行额度。 结构定位为待实机验证的实验分支，不无条件点坐标。",
+          "enable": true,
+          "fastQuery": true,
+          "matchTime": 8000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "order": -10,
+          "matchRoot": true,
+          "priorityTime": 8000,
+          "actionCdKey": 0,
+          "actionMaximumKey": 0,
+          "rules": [
+            {
+              "key": 5,
+              "name": "中国移动-跳过文字中心点击",
+              "order": -45,
+              "fastQuery": true,
+              "matchTime": 10000,
+              "priorityTime": 10000,
+              "matches": [
+                "[text*=\"跳过\"][text.length<10][width>0][width<500][height>0][height<300][visibleToUser=true][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+              ],
+              "action": "clickCenter",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/16335136"
+              ],
+              "activityIds": [
+                "com.mc10086.cmcc.base.StartPageActivity"
+              ]
+            },
+            {
+              "key": 3,
+              "name": "快手开屏-圆形跳过热区",
+              "order": -30,
+              "fastQuery": true,
+              "matches": [
+                "@ViewGroup[desc=\"splash-circle-skip_hotAreaView\"][clickable=true][visibleToUser=true][width>0][height>0] <<n [vid=\"ksad_splash_root_container\"][visibleToUser=true][width>0][height>0]"
+              ],
+              "action": "click"
+            },
+            {
+              "key": 0,
+              "name": "常见文字-快速查询",
+              "order": -20,
+              "fastQuery": true,
+              "matches": [
+                "[text*=\"跳过\"][text~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+              ],
+              "action": "click"
+            },
+            {
+              "key": 1,
+              "name": "控件标识及文字描述-普通查询兜底",
+              "order": -10,
+              "fastQuery": false,
+              "matches": [
+                "[vid~=\"^(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || id~=\"^.+:id/(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || (clickable=true && (vid~=\"^((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\" || id~=\"^.+:id/((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\")) || (id=\"com.cs_credit_bank:id/start_skip\" && clickable=true) || text~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\" || desc~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+              ],
+              "action": "click"
+            },
+            {
+              "key": 6,
+              "name": "中国移动-开屏结构定位跳过（测试）",
+              "order": -5,
+              "fastQuery": true,
+              "matchTime": 10000,
+              "priorityTime": 10000,
+              "matches": [
+                "@FrameLayout[childCount=2][visibleToUser=true][left=0][top=0][width>0][height>width] > [vid=\"ll_top_right\"][childCount=0]"
+              ],
+              "action": "clickCenter",
+              "position": {
+                "left": "width * 0.8731",
+                "top": "width * 0.1352"
+              },
+              "snapshotUrls": [
+                "https://i.gkd.li/i/20903074"
+              ],
+              "activityIds": [
+                "com.mc10086.cmcc.base.StartPageActivity"
+              ]
             }
           ]
         }
