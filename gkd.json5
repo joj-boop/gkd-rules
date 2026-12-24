@@ -1,11 +1,10 @@
-// GKD 国内广告规则订阅 V4：仅优化红果上滑执行速度；开屏规则和小黑记账保持 V3。
-// 保持订阅 ID 和原有规则组 key；更新 GitHub 同一路径时 version=4。
-// 新增选择器参考 GKD 查询优化文档、公开 SDK 标识及用户发现精彩快照。
-// 不全局强制轮询，不盲目点击纯倒计时、关闭图标或未知坐标。
+// GKD 国内广告规则订阅 V5：新增红果追剧游戏试玩广告与小黑记账 ADKY 开屏广告。
+// V4 通用开屏规则、红果首页规则及原提速参数完整保留；订阅 ID 与已有规则组 key 不变。
+// 游戏分支依据 2026-12-23 快照，限定应用版本；不点击广告内容。
 {
   "id": 2026122301,
   "name": "GKD 国内广告规则订阅",
-  "version": 4,
+  "version": 5,
   "author": "个人维护",
   "globalGroups": [
     {
@@ -184,108 +183,154 @@
               "action": "click",
               "anyMatches": [
                 "[vid=\"splash_container\"] > FrameLayout > View[clickable=true][index=2][width=105][height=105][left=42][top=1887][visibleToUser=true]",
-                "[vid=\"splash_container\"] >n TextView[text~=\"^([0-9]{1,2}[ ]*[|｜][ ]*)?跳过([ ]*[|｜][ ]*[0-9]{1,2})?$\"][clickable=true][visibleToUser=true][width>0][height>0]"
+                "[vid=\"splash_container\"] >n TextView[text~=\"^([0-9]{1,2}[ ]*[|｜][ ]*)?跳过([ ]*[|｜][ ]*[0-9]{1,2})?$\"][clickable=true][visibleToUser=true][width>0][height>0]",
+                "[vid=\"splash_container\"] >n @FrameLayout[vid=\"adky_myoffer_splash_skip_area\"][clickable=true][visibleToUser=true][width>0][height>0] > TextView[vid=\"adky_myoffer_splash_skip\"][text*=\"跳过\"][visibleToUser=true][width>0][height>0]"
               ]
             }
           ],
-          "desc": "专属开屏广告：包含已测左下角无文本按钮，以及右上角“数字 | 跳过”文本按钮；同一启动周期最多点击一次。左下角分支沿用 1080×2400 快照尺寸。"
+          "desc": "专属开屏广告：保留原左下角无文本按钮、右上角数字跳过按钮，新增 ADKY myoffer 跳过文字子控件与可点击父容器；同一启动周期最多点击一次。左下角分支沿用 1080×2400 快照尺寸。"
         }
       ]
     },
     {
-      id: 'com.phoenix.read',
-      name: '红果免费短剧',
-      groups: [
+      "id": "com.phoenix.read",
+      "name": "红果免费短剧",
+      "groups": [
         {
-          key: 7400,
-          name: '全屏广告-短剧播放页自动上滑',
-          desc: '仅在底部明确显示可上滑时执行；读秒时等待，不点击广告。',
-          enable: true,
-          activityIds: [
-            'com.dragon.read.component.shortvideo.impl.ShortSeriesActivity',
+          "key": 7400,
+          "name": "全屏广告-短剧播放页自动上滑",
+          "desc": "播放页：原文本广告规则保持不变；新增限定 7.4.7.32 的游戏试玩渲染层及底部箭头结构分支。可见倒计时不滑动；两分支共享冷却；游戏分支静态通过，真机及不可见倒计时待验证。",
+          "enable": true,
+          "activityIds": [
+            "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity"
           ],
-          matchRoot: true,
-          fastQuery: true,
-          actionCd: 2200,
-          actionDelay: 200,
-          // 不限制匹配时间和总次数：同一播放页会连续出现多次广告。
-          rules: [
+          "matchRoot": true,
+          "fastQuery": true,
+          "actionCd": 2200,
+          "actionDelay": 200,
+          "rules": [
             {
-              key: 0,
-              name: '倒计时结束或无需等待-上滑继续看剧',
-              matches: [
-                'FrameLayout[vid="container"] > FrameLayout[vid="dqs"][visibleToUser=true][width>0][height>0]',
-                'TextView[vid="aqr"][text="上滑继续观看短剧"][visibleToUser=true][width>0][height>0]',
+              "key": 0,
+              "name": "倒计时结束或无需等待-上滑继续看剧",
+              "matches": [
+                "FrameLayout[vid=\"container\"] > FrameLayout[vid=\"dqs\"][visibleToUser=true][width>0][height>0]",
+                "TextView[vid=\"aqr\"][text=\"上滑继续观看短剧\"][visibleToUser=true][width>0][height>0]"
               ],
-              excludeMatches: [
-                'TextView[text*="秒后"][text*="上滑观看短剧"][visibleToUser=true][height>0]',
+              "excludeMatches": [
+                "TextView[text*=\"秒后\"][text*=\"上滑观看短剧\"][visibleToUser=true][height>0]"
               ],
-              action: 'swipe',
-              swipeArg: {
-                start: { x: 'screenWidth*0.5', y: 'screenHeight*0.72' },
-                end: { x: 'screenWidth*0.5', y: 'screenHeight*0.28' },
-                duration: 280,
-              },
+              "action": "swipe",
+              "swipeArg": {
+                "start": {
+                  "x": "screenWidth*0.5",
+                  "y": "screenHeight*0.72"
+                },
+                "end": {
+                  "x": "screenWidth*0.5",
+                  "y": "screenHeight*0.28"
+                },
+                "duration": 280
+              }
             },
-          ],
+            {
+              "key": 1,
+              "name": "游戏试玩广告-渲染层与底部上滑箭头",
+              "versionNames": [
+                "7.4.7.32"
+              ],
+              "fastQuery": false,
+              "actionCdKey": 0,
+              "matches": [
+                "FrameLayout[vid=\"i5s\"][visibleToUser=true][width>0][height>0] >n FrameLayout[vid=\"ayh\"][visibleToUser=true][width>0][height>0] > FrameLayout[visibleToUser=true][width>0][height>0] > ViewGroup[visibleToUser=true][width>0][height>0] > ViewGroup[visibleToUser=true][width>0][height>0] >n TextureView[visibleToUser=true][width>0][height>0]",
+                "FrameLayout[vid=\"i5s\"][visibleToUser=true][width>0][height>0] >n FrameLayout[vid=\"ayh\"][visibleToUser=true][width>0][height>0] > FrameLayout[visibleToUser=true][width>0][height>0] > ViewGroup[visibleToUser=true][width>0][height>0] > ImageView[id=null][text=null][desc=null][clickable=false][index=1][childCount=0][visibleToUser=true][width>0][height>0][width=height][width<parent.width.div(8)][top>parent.bottom.minus(parent.height.div(10))]"
+              ],
+              "excludeMatches": [
+                "TextView[vid=\"aqr\"][visibleToUser=true][width>0][height>0]",
+                "TextView[text*=\"秒后\"][text*=\"上滑\"][visibleToUser=true][height>0]"
+              ],
+              "action": "swipe",
+              "swipeArg": {
+                "start": {
+                  "x": "screenWidth*0.5",
+                  "y": "screenHeight*0.72"
+                },
+                "end": {
+                  "x": "screenWidth*0.5",
+                  "y": "screenHeight*0.28"
+                },
+                "duration": 280
+              }
+            }
+          ]
         },
         {
-          key: 7401,
-          name: '局部广告-首页推荐流广告上滑',
-          desc: '识别推荐流推广广告及游戏试玩卡；可见正常短剧内容时不滑动。静态快照回归，真机待测。',
-          enable: true,
-          activityIds: [
-            'com.dragon.read.pages.main.MainFragmentActivity',
+          "key": 7401,
+          "name": "局部广告-首页推荐流广告上滑",
+          "desc": "识别推荐流推广广告及游戏试玩卡；可见正常短剧内容时不滑动。静态快照回归，真机待测。",
+          "enable": true,
+          "activityIds": [
+            "com.dragon.read.pages.main.MainFragmentActivity"
           ],
-          // 混淆后的资源 ID 可能随红果版本变化。
-          versionNames: ['7.4.7.32'],
-          matchRoot: true,
-          fastQuery: true,
-          actionCd: 3000,
-          actionDelay: 300,
-          rules: [
+          "versionNames": [
+            "7.4.7.32"
+          ],
+          "matchRoot": true,
+          "fastQuery": true,
+          "actionCd": 3000,
+          "actionDelay": 300,
+          "rules": [
             {
-              key: 0,
-              name: '推荐流推广广告（不限制下载文案）',
-              matches: [
-                'TextView[vid="cw"][text="推荐"][visibleToUser=true]',
-                'FrameLayout[vid="container"] > FrameLayout[vid="dqs"][visibleToUser=true][width>0][height>0] >n ViewGroup[desc^="@"][visibleToUser=true][width>0][height>0]',
+              "key": 0,
+              "name": "推荐流推广广告（不限制下载文案）",
+              "matches": [
+                "TextView[vid=\"cw\"][text=\"推荐\"][visibleToUser=true]",
+                "FrameLayout[vid=\"container\"] > FrameLayout[vid=\"dqs\"][visibleToUser=true][width>0][height>0] >n ViewGroup[desc^=\"@\"][visibleToUser=true][width>0][height>0]"
               ],
-              // 预加载的不可见短剧入口不参与排除，避免漏跳广告。
-              excludeMatches: [
-                'TextView[vid="hef"][visibleToUser=true][width>0][height>0]',
-                'TextView[vid="h6u"][visibleToUser=true][width>0][height>0]',
+              "excludeMatches": [
+                "TextView[vid=\"hef\"][visibleToUser=true][width>0][height>0]",
+                "TextView[vid=\"h6u\"][visibleToUser=true][width>0][height>0]"
               ],
-              action: 'swipe',
-              swipeArg: {
-                start: { x: 'screenWidth*0.5', y: 'screenHeight*0.7' },
-                end: { x: 'screenWidth*0.5', y: 'screenHeight*0.28' },
-                duration: 280,
-              },
+              "action": "swipe",
+              "swipeArg": {
+                "start": {
+                  "x": "screenWidth*0.5",
+                  "y": "screenHeight*0.7"
+                },
+                "end": {
+                  "x": "screenWidth*0.5",
+                  "y": "screenHeight*0.28"
+                },
+                "duration": 280
+              }
             },
             {
-              key: 1,
-              name: '推荐流游戏试玩及游戏推广卡',
-              // gcp、ayh 与渲染层必须同时可见；预加载的游戏卡不能触发。
-              actionCdKey: 0,
-              matches: [
-                'TextView[vid="cw"][text="推荐"][visibleToUser=true]',
-                'FrameLayout[vid="gcp"][visibleToUser=true][width>0][height>0] >n FrameLayout[vid="ayh"][visibleToUser=true][width>0][height>0] >n TextureView[visibleToUser=true][width>0][height>0]',
+              "key": 1,
+              "name": "推荐流游戏试玩及游戏推广卡",
+              "actionCdKey": 0,
+              "matches": [
+                "TextView[vid=\"cw\"][text=\"推荐\"][visibleToUser=true]",
+                "FrameLayout[vid=\"gcp\"][visibleToUser=true][width>0][height>0] >n FrameLayout[vid=\"ayh\"][visibleToUser=true][width>0][height>0] >n TextureView[visibleToUser=true][width>0][height>0]"
               ],
-              excludeMatches: [
-                'TextView[vid="hef"][visibleToUser=true][width>0][height>0]',
-                'TextView[vid="h6u"][visibleToUser=true][width>0][height>0]',
+              "excludeMatches": [
+                "TextView[vid=\"hef\"][visibleToUser=true][width>0][height>0]",
+                "TextView[vid=\"h6u\"][visibleToUser=true][width>0][height>0]"
               ],
-              action: 'swipe',
-              swipeArg: {
-                start: { x: 'screenWidth*0.5', y: 'screenHeight*0.7' },
-                end: { x: 'screenWidth*0.5', y: 'screenHeight*0.28' },
-                duration: 280,
-              },
-            },
-          ],
-        },
-      ],
+              "action": "swipe",
+              "swipeArg": {
+                "start": {
+                  "x": "screenWidth*0.5",
+                  "y": "screenHeight*0.7"
+                },
+                "end": {
+                  "x": "screenWidth*0.5",
+                  "y": "screenHeight*0.28"
+                },
+                "duration": 280
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
