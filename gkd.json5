@@ -1,10 +1,10 @@
-// GKD 国内广告规则订阅 V5：新增红果追剧游戏试玩广告与小黑记账 ADKY 开屏广告。
-// V4 通用开屏规则、红果首页规则及原提速参数完整保留；订阅 ID 与已有规则组 key 不变。
-// 游戏分支依据 2026-12-23 快照，限定应用版本；不点击广告内容。
+// GKD 国内广告规则订阅 V6（完整增强版）：新增囧次元父控件、快手圆形跳过热区、B站推荐流广告菜单。
+// 小米系统广告及此前所有规则保留；囧次元、SDK 新分支共用原全局规则的一次点击额度。
+// B站第二步参考 ganlinte/GKD-subscription 的首页推荐广告规则，用户真机菜单待验证。
 {
   "id": 2026122301,
   "name": "GKD 国内广告规则订阅",
-  "version": 5,
+  "version": 6,
   "author": "个人维护",
   "globalGroups": [
     {
@@ -39,6 +39,40 @@
           "fastQuery": false,
           "matches": [
             "[vid~=\"^(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || id~=\"^.+:id/(tt_splash_skip_btn|ksad_splash_skip_view|tme_ad_skip_button|splash_skip|splash_skip_btn|splash_skip_button|splash_ad_skip|splash_ad_skip_btn)$\" || (clickable=true && (vid~=\"^((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\" || id~=\"^.+:id/((tt|ksad|gdt|bd|baidu|mbridge|sigmob|tme)_)?splash_(ad_)?skip(_(btn|button|view|tv|text|layout))?$\")) || (id=\"com.cs_credit_bank:id/start_skip\" && clickable=true) || text~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\" || desc~=\"^[ 　]*((跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?)([ 　]*[|｜/／·:：]?[ 　]*[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?)?|[(（]?[ 　]*[0-9]{1,2}[ 　]*([sS]|秒)?[ 　]*[)）]?[ 　]*([|｜/／·:：]|[后後])?[ 　]*(跳[ 　]*[过過]([ 　]*(广告|廣告|开屏广告|開屏廣告|开屏|開屏))?|广告跳过|廣告跳過|关闭广告|關閉廣告|关闭开屏广告|關閉開屏廣告|(点击|點擊|立即)跳[ 　]*[过過]([ 　]*(广告|廣告))?|[Ss][Kk][Ii][Pp]([ 　]+([Aa][Dd][Ss]?|[Nn][Oo][Ww]))?))[ 　]*$\"][visibleToUser=true][width>0][width<=500][height>0][height<=300][name!$=\"EditText\"][name!$=\"CheckBox\"][name!$=\"RadioButton\"][name!$=\"Switch\"]"
+          ],
+          "action": "click"
+        },
+        {
+          "key": 2,
+          "name": "囧次元-精准点击跳过父容器",
+          "order": -40,
+          "fastQuery": false,
+          "matchAnyApp": false,
+          "matchSystemApp": false,
+          "apps": [
+            {
+              "id": "com.dskiow.cjsq.p1",
+              "enable": true,
+              "activityIds": [
+                "com.yy.myuko.app.MainActivityTinker"
+              ],
+              "versionNames": [
+                "1.0.20"
+              ]
+            }
+          ],
+          "matches": [
+            "View[id=null][visibleToUser=true][width>0][height>0] > View[id=null][childCount=1][visibleToUser=true][width>0][height>0][right=parent.right][top=parent.top][width<parent.width.div(4)][height<parent.height.div(5)] > @View[id=null][clickable=true][childCount=1][visibleToUser=true][width>0][height>0] > TextView[text=\"跳过\"][visibleToUser=true][width>0][height>0]"
+          ],
+          "action": "click"
+        },
+        {
+          "key": 3,
+          "name": "快手开屏-圆形跳过热区",
+          "order": -30,
+          "fastQuery": true,
+          "matches": [
+            "@ViewGroup[desc=\"splash-circle-skip_hotAreaView\"][clickable=true][visibleToUser=true][width>0][height>0] <<n [vid=\"ksad_splash_root_container\"][visibleToUser=true][width>0][height>0]"
           ],
           "action": "click"
         }
@@ -159,6 +193,38 @@
       "priorityTime": 8000,
       "actionCdKey": 0,
       "actionMaximumKey": 0
+    },
+    {
+      "key": 10003,
+      "name": "开屏广告-小米系统广告",
+      "desc": "全局适配小米智能服务广告浮层，不限定被启动的宿主应用。仅匹配系统广告服务包名及完整广告容器、跳过控件 ID；不开启原通用规则的系统应用匹配。",
+      "enable": true,
+      "matchAnyApp": false,
+      "matchSystemApp": true,
+      "matchLauncher": false,
+      "matchRoot": true,
+      "fastQuery": true,
+      "matchTime": 10000,
+      "priorityTime": 10000,
+      "actionMaximum": 1,
+      "resetMatch": "app",
+      "order": -20,
+      "apps": [
+        {
+          "id": "com.miui.systemAdSolution",
+          "enable": true
+        }
+      ],
+      "rules": [
+        {
+          "key": 0,
+          "name": "系统广告浮层-精准跳过",
+          "matches": [
+            "[id=\"com.miui.systemAdSolution:id/view_ad_view_container\"][visibleToUser=true] >n TextView[id=\"com.miui.systemAdSolution:id/view_skip_button\"][text*=\"跳过\"][clickable=true][visibleToUser=true][width>0][height>0]"
+          ],
+          "action": "click"
+        }
+      ]
     }
   ],
   "apps": [
@@ -327,6 +393,56 @@
                 },
                 "duration": 280
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tv.danmaku.bili",
+      "name": "哔哩哔哩",
+      "groups": [
+        {
+          "key": 10004,
+          "name": "局部广告-首页推荐卡片关闭（测试）",
+          "desc": "识别明确带广告角标的推广卡片，打开该卡片的更多菜单后选择不感兴趣；第二步参考公开规则，用户菜单快照待验证。限定 8.83.0；每次进入应用最多尝试一次，避免反复弹菜单。可能影响推荐偏好。",
+          "enable": true,
+          "activityIds": [
+            "tv.danmaku.bili.MainActivityV2"
+          ],
+          "versionNames": [
+            "8.83.0"
+          ],
+          "matchRoot": true,
+          "fastQuery": false,
+          "resetMatch": "app",
+          "actionCd": 8000,
+          "rules": [
+            {
+              "key": 0,
+              "name": "仅打开有广告角标的卡片菜单",
+              "actionMaximum": 1,
+              "actionDelay": 200,
+              "matches": [
+                "FrameLayout[vid=\"ad_tag_v2\"][visibleToUser=true][width>0][height>0] <n ViewGroup[vid=\"ad_tint_frame\"][visibleToUser=true][width>0][height>0] > FrameLayout[vid=\"more\"][clickable=true][visibleToUser=true][width>0][height>0]"
+              ],
+              "excludeMatches": [
+                "@RelativeLayout[clickable=true][visibleToUser=true][width>0][height>0] > TextView[text$=\"不感兴趣\"][text.length<20][visibleToUser=true][width>0][height>0]"
+              ],
+              "action": "clickNode"
+            },
+            {
+              "key": 1,
+              "name": "广告菜单-选择不感兴趣",
+              "preKeys": [
+                0
+              ],
+              "actionMaximum": 1,
+              "actionDelay": 150,
+              "matches": [
+                "@RelativeLayout[clickable=true][visibleToUser=true][width>0][height>0] > TextView[text$=\"不感兴趣\"][text.length<20][visibleToUser=true][width>0][height>0]"
+              ],
+              "action": "click"
             }
           ]
         }
